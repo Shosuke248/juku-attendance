@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>塾の出席登録</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f2f5fa;
+      margin: 0;
+      padding: 30px 16px;
+    }
+
+    .container {
+      max-width: 420px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 15px #0001;
+    }
+
+    h1 {
+      text-align: center;
+    }
+
+    .item {
+      margin: 20px 0;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 9px;
+      font-size: 16px;
+      background: #f5f5f5;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      background: #1769e0;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .note {
+      color: #666;
+      font-size: 13px;
+      text-align: center;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>塾の出席登録</h1>
+
+    <div class="item">
+      <label>生徒番号</label>
+      <input value="u2026040" readonly>
+    </div>
+
+    <div class="item">
+      <label>氏名</label>
+      <input value="幸昇佑" readonly>
+    </div>
+
+    <div class="item">
+      <label>回答者</label>
+      <input value="生徒" readonly>
+    </div>
+
+    <div class="item">
+      <label>出席内容</label>
+      <input value="授業および自習" readonly>
+    </div>
+
+    <button onclick="openForm()">
+      Googleフォームを開く
+    </button>
+
+    <p class="note">
+      内容を確認してから送信してください。
+    </p>
+  </div>
+
+  <script>
+    function openForm() {
+      const url = new URL(
+        "https://docs.google.com/forms/d/e/1FAIpQLSekBX3bIb1xMVo7LbAUBlwerF2bU3CcLZkM58UaEU5_Tgex0Q/viewform"
+      );
+
+      const answers = {
+        "entry.1592615094": "u2026040",
+        "entry.884397362": "幸昇佑",
+        "entry.1640431313": "生徒",
+        "entry.1393756057": "授業および自習"
+      };
+
+      url.searchParams.set("usp", "pp_url");
+
+      for (const [id, value] of Object.entries(answers)) {
+        url.searchParams.set(id, value);
+      }
+
+      window.location.href = url.toString();
+    }
+  </script>
+</body>
+</html>
